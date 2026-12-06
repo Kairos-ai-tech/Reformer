@@ -29,7 +29,7 @@ const META = {
     orgDescription: 'Website redesign and new website design for Taiwanese small businesses, with SEO and AI search (GEO, generative engine optimization) visibility. The client owns the finished site 100%.',
     priceRange: 'From NT$35,000',
     catalogName: 'Website rebuild plans',
-    knowsAbout: ['Website redesign', 'Business website design', 'Web design', 'SEO', 'GEO', 'Generative engine optimization', 'AI search optimization', 'LEO', 'Local search optimization'],
+    knowsAbout: ['Website redesign', 'Business website design', 'Web design', 'SEO', 'GEO', 'Generative engine optimization', 'AI search optimization', 'LEO', 'Local search optimization', 'LINE Official Account', 'LINE chatbot', 'Social media marketing'],
     join: '; ',
   },
   ja: {
@@ -40,7 +40,7 @@ const META = {
     orgDescription: '台湾の中小企業向けに、サイトリニューアルと新規サイト制作、SEO・AI 検索(GEO、生成エンジン最適化)対策を提供します。完成したサイトは 100% お客様のものです。',
     priceRange: 'NT$35,000〜',
     catalogName: 'サイト再構築プラン',
-    knowsAbout: ['サイトリニューアル', '企業サイト制作', 'Web デザイン', 'SEO', 'GEO', '生成エンジン最適化', 'AI 検索対策', 'LEO', 'ローカル検索対策'],
+    knowsAbout: ['サイトリニューアル', '企業サイト制作', 'Web デザイン', 'SEO', 'GEO', '生成エンジン最適化', 'AI 検索対策', 'LEO', 'ローカル検索対策', 'LINE 公式アカウント', 'LINE チャットボット', 'SNS マーケティング'],
     join: '、',
   },
   ko: {
@@ -51,7 +51,7 @@ const META = {
     orgDescription: '대만 중소기업을 위한 홈페이지 리뉴얼·신규 제작과 SEO·AI 검색(GEO, 생성형 엔진 최적화). 완성된 홈페이지는 100% 고객님의 것입니다.',
     priceRange: 'NT$35,000부터',
     catalogName: '홈페이지 재구축 플랜',
-    knowsAbout: ['홈페이지 리뉴얼', '기업 홈페이지 제작', '웹 디자인', 'SEO', 'GEO', '생성형 엔진 최적화', 'AI 검색 최적화', 'LEO', '지역 검색 최적화'],
+    knowsAbout: ['홈페이지 리뉴얼', '기업 홈페이지 제작', '웹 디자인', 'SEO', 'GEO', '생성형 엔진 최적화', 'AI 검색 최적화', 'LEO', '지역 검색 최적화', 'LINE 공식 계정', 'LINE 챗봇', 'SNS 마케팅'],
     join: ', ',
   },
 };
@@ -180,6 +180,10 @@ function render(src, lang, ctx) {
   [[1, [1, 2, 3]], [2, [1, 2, 3, 4, 5]], [3, [1, 2, 3, 4, 5]]].forEach(([n, items], i) => {
     offers[i].itemOffered.name = plain(`price${n}-h3`);
     offers[i].itemOffered.description = plan(n, items);
+  });
+  [[1, [1, 2, 3, 4]], [2, [1, 2, 3, 4, 5]]].forEach(([n, items], i) => {
+    offers[i + 3].itemOffered.name = plain(`svc${n}-h3`);
+    offers[i + 3].itemOffered.description = items.map((k) => plain(`svc${n}-li${k}`)).join(M.join);
   });
   const faq = JSON.parse(blocks[1][1]);
   faq.mainEntity.forEach((q, i) => {
