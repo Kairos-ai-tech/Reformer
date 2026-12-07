@@ -1,1 +1,31 @@
 date,locale,type,query,found,position,top_domains,source,approx
+2026-12-07,zh,seo,網站改版,no,,pro360.com.tw|medium.com|cloud.tencent.com,websearch,yes
+2026-12-07,zh,seo,企業官網設計,no,,we0.ai|gitcode.csdn.net|digitaling.com,websearch,yes
+2026-12-07,zh,seo,免費網站健檢,no,,fansdig.blueeyes.tw|whc.ca|welly.tw,websearch,yes
+2026-12-07,zh,seo,GEO 優化,no,,ionos.com|shopify.com|hostinger.com,websearch,yes
+2026-12-07,zh,seo,SEO,no,,developer.mozilla.org|hubspot.com|wikipedia.org,websearch,yes
+2026-12-07,zh,geo,網站改版會影響 SEO 排名嗎,no,,blog.udn.com|developers.google.com|shopify.com,websearch,yes
+2026-12-07,zh,geo,網站改版價格多少,no,,pro360.com.tw|blog.udn.com|blog.hubspot.com,websearch,yes
+2026-12-07,zh,geo,SEO 跟 GEO 有什麼不同,no,,ahrefs.com|linkedin.com|searchengineland.com,websearch,yes
+2026-12-07,zh,geo,沒有官網只有粉專可以嗎,no,,inside.com.tw|ithome.com.tw|pro360.com.tw,websearch,yes
+2026-12-07,zh,geo,官網做好後網域和原始碼歸誰,no,,orbitmedia.com|acca.org|northwestregisteredagent.com,websearch,yes
+2026-12-07,zh,geo,怎麼讓 ChatGPT 推薦我的公司,no,,bnext.com.tw|techradar.com|fastcompany.com,websearch,yes
+2026-12-07,en,seo,website redesign,no,,shopify.com|figma.com|mailchimp.com,websearch,yes
+2026-12-07,en,seo,free website health check,no,,softwareadvice.com.au|acquia.com|networksolutions.com,websearch,yes
+2026-12-07,en,seo,SEO,no,,developer.mozilla.org|hubspot.com|wikipedia.org,websearch,yes
+2026-12-07,en,seo,GEO,no,,wikipedia.com|mext.go.jp|wmo.int (non-marketing meaning: Group on Earth Observations),websearch,yes
+2026-12-07,en,seo,Taiwan,no,,wikipedia.org|cia.gov|wikivoyage.org,websearch,yes
+2026-12-07,en,geo,Will a website redesign hurt my SEO rankings,no,,shopify.com|siteimprove.com|hubspot.com,websearch,yes
+2026-12-07,en,geo,How much does a website redesign cost,no,,hubspot.com|clutch.co|manypixels.co,websearch,yes
+2026-12-07,en,geo,What is the difference between SEO and GEO,no,,techtarget.com|open.edu|ionos.com,websearch,yes
+2026-12-07,en,geo,How do I get ChatGPT to recommend my business,no,,skool.com|impactplus.com|buzzsprout.com,websearch,yes
+2026-12-07,ja,seo,サイトリニューアル,no,,shopify.com|mitsubishielectric.co.jp|webtan.impress.co.jp,websearch,yes
+2026-12-07,ja,seo,無料サイト診断,no,,surmado.com|imitsu.jp|unima.co.jp,websearch,yes
+2026-12-07,ja,seo,SEO,no,,developer.mozilla.org|hubspot.com|wikipedia.org (same query string as zh/en; one search run),websearch,yes
+2026-12-07,ja,seo,GEO,no,,wikipedia.com|mext.go.jp|wmo.int (same query string as en; one search run),websearch,yes
+2026-12-07,ja,seo,台湾,no,,wikipedia.org|kotobank.jp|epfl.ch,websearch,yes
+2026-12-07,ko,seo,홈페이지 리뉴얼,no,,wix.com|kmong.com|elancer.co.kr,websearch,yes
+2026-12-07,ko,seo,무료 홈페이지 진단,no,,kmong.com|ajd.co.kr|tilnote.io,websearch,yes
+2026-12-07,ko,seo,SEO,no,,developer.mozilla.org|hubspot.com|wikipedia.org (same query string as zh/en; one search run),websearch,yes
+2026-12-07,ko,seo,GEO,no,,wikipedia.com|mext.go.jp|wmo.int (same query string as en; one search run),websearch,yes
+2026-12-07,ko,seo,대만,no,,thewiki.kr|wikipedia.com|mofa.go.kr,websearch,yes
