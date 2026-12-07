@@ -37,10 +37,7 @@
   var lenis = null;
   if (window.Lenis) {
     lenis = new window.Lenis({
-      duration: 1.1,
-      easing: function (t) {
-        return Math.min(1, 1.001 - Math.pow(2, -10 * t));
-      },
+      lerp: 0.14,
       wheelMultiplier: 1,
     });
     lenis.on('scroll', ST.update);
@@ -96,11 +93,7 @@
     var clear = 'opacity,visibility,transform,filter';
     var tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
     tl.from(h('.trust-pill'), { autoAlpha: 0, y: 14, duration: 0.7, clearProps: clear })
-      .from(
-        h('h1'),
-        { autoAlpha: 0, y: 34, filter: 'blur(14px)', duration: 1.1, clearProps: clear },
-        '-=.45',
-      )
+      .from(h('h1'), { autoAlpha: 0, y: 34, duration: 1.1, clearProps: clear }, '-=.45')
       .from(h('.wrap > p'), { autoAlpha: 0, y: 22, duration: 0.9, clearProps: clear }, '-=.7')
       .from(h('.cta-row'), { autoAlpha: 0, y: 18, duration: 0.8, clearProps: clear }, '-=.65');
   }
@@ -201,25 +194,36 @@
     document.querySelectorAll('.hero .cta-row .btn').forEach(function (btn) {
       btn.classList.add('magnet');
       var pad = 36,
-        pull = 0.28;
+        pull = 0.28,
+        queued = false,
+        last = null;
       window.addEventListener(
         'pointermove',
         function (e) {
-          var r = btn.getBoundingClientRect();
-          var near =
-            e.clientX > r.left - pad &&
-            e.clientX < r.right + pad &&
-            e.clientY > r.top - pad &&
-            e.clientY < r.bottom + pad;
-          btn.style.translate = near
-            ? (e.clientX - (r.left + r.width / 2)) * pull +
-              'px ' +
-              (e.clientY - (r.top + r.height / 2)) * pull +
-              'px'
-            : '';
+          last = e;
+          if (queued || window.scrollY > window.innerHeight) return;
+          queued = true;
+          requestAnimationFrame(function () {
+            queued = false;
+            lean(last);
+          });
         },
         { passive: true },
       );
+      var lean = function (e) {
+        var r = btn.getBoundingClientRect();
+        var near =
+          e.clientX > r.left - pad &&
+          e.clientX < r.right + pad &&
+          e.clientY > r.top - pad &&
+          e.clientY < r.bottom + pad;
+        btn.style.translate = near
+          ? (e.clientX - (r.left + r.width / 2)) * pull +
+            'px ' +
+            (e.clientY - (r.top + r.height / 2)) * pull +
+            'px'
+          : '';
+      };
       document.documentElement.addEventListener('pointerleave', function () {
         btn.style.translate = '';
       });
@@ -228,6 +232,7 @@
 
   /* ---------- Vanta NET hero background (desktop, lazy) ---------- */
   var conn = navigator.connection || {};
+  var lowEnd = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
   var canGL = (function () {
     try {
       var c = document.createElement('canvas');
@@ -236,7 +241,13 @@
       return false;
     }
   })();
-  if (hero && canGL && !conn.saveData && window.matchMedia('(min-width:761px)').matches) {
+  if (
+    hero &&
+    canGL &&
+    !conn.saveData &&
+    !lowEnd &&
+    window.matchMedia('(min-width:761px)').matches
+  ) {
     var box = document.createElement('div');
     box.className = 'hero-vanta';
     box.setAttribute('aria-hidden', 'true');
@@ -262,10 +273,11 @@
           color: 0x4c93e8,
           backgroundColor: 0x080d18,
           backgroundAlpha: 0,
-          points: 9,
-          maxDistance: 22,
-          spacing: 17,
+          points: 8,
+          maxDistance: 20,
+          spacing: 18,
           showDots: true,
+          scale: Math.max(1, window.devicePixelRatio || 1),
         });
         box.classList.add('on');
         root.classList.add('vanta-on');
@@ -309,10 +321,13 @@
     }).observe(root, { attributes: true, attributeFilter: ['class'] });
     document.addEventListener('visibilitychange', sync);
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) {
-        inView = es[0].isIntersecting;
-        sync();
-      }).observe(hero);
+      new IntersectionObserver(
+        function (es) {
+          inView = es[es.length - 1].intersectionRatio > 0.2;
+          sync();
+        },
+        { threshold: [0, 0.2] },
+      ).observe(hero);
     }
     var kick = function () {
       (
